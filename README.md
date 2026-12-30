@@ -41,9 +41,13 @@ the same folder and open `http://hello.test:8080/version.php`.
 echo 'Running PHP ' . PHP_VERSION;
 ```
 
-You should see `Running PHP 8.4` followed by the patch version. To compare
-two versions, install PHP 8.3, start it and repeat the setup with a second
-folder and domain. Each site keeps its own PHP version.
+You should see `Running PHP 8.4` followed by the patch version.
+
+To compare versions, install and start PHP 8.3. Add a second blank site
+named `legacy` with its own folder. Under **PHP Version**, select **PHP 8.3**
+before clicking **Create Site**. Copy `version.php` into that folder and open
+`http://legacy.test:8080/version.php`. The new site runs PHP 8.3 while
+`hello.test` keeps running PHP 8.4.
 
 ## Working with sites
 
@@ -56,8 +60,8 @@ folder and domain. Each site keeps its own PHP version.
 - In **Database**, install MariaDB, select **Initialize Database**, then
   **Start**. You can also install and open phpMyAdmin here.
 - Open **Logs** to follow service logs as you reload a site.
-- Check for updates in **Settings**. When a version is available, choose
-  **Update & Restart**.
+- In **Settings → About**, click **Check for Updates**. If a new version
+  is available, click **Update Now**.
 
 If a domain doesn't resolve, check **SSL → DNS**. On macOS, the automatic
 resolver uses dnsmasq. Updating the hosts file on Windows or as a fallback
